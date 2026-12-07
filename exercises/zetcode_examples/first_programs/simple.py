@@ -20,10 +20,10 @@ def main():
     app = QApplication(sys.argv)
 
     w = QWidget()
-    w.resize(250, 200)
-    w.move(300, 300)
+    w.resize(500, 200)
+    w.move(300, 200)
 
-    w.setWindowTitle('Simple')
+    w.setWindowTitle('Simple Application')
     w.show()
 
     sys.exit(app.exec())
