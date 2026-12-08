@@ -20,8 +20,8 @@ class ApplicationWindow(QtWidgets.QMainWindow):
         # Ideally one would use self.addToolBar here, but it is slightly
         # incompatible between PyQt6 and other bindings, so we just add the
         # toolbar as a plain widget instead.
-        layout.addWidget(NavigationToolbar(static_canvas, self))
         layout.addWidget(static_canvas)
+        layout.addWidget(NavigationToolbar(static_canvas, self))
 
         dynamic_canvas = FigureCanvas(Figure(figsize=(5, 3)))
         layout.addWidget(dynamic_canvas)
@@ -29,7 +29,7 @@ class ApplicationWindow(QtWidgets.QMainWindow):
 
         self._static_ax = static_canvas.figure.subplots()
         t = np.linspace(0, 10, 501)
-        self._static_ax.plot(t, np.tan(t), ".")
+        self._static_ax.plot(t, np.sin(t), ".")
 
         self._dynamic_ax = dynamic_canvas.figure.subplots()
         # Set up a Line2D.
