@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox
-
+from datetime import date
 
 class CardApp(QFrame):
 
@@ -121,17 +121,33 @@ class CardApp(QFrame):
         zip = self.LE_zip.text()
         phone = self.LE_phone.text()
         email = self.LE_email.text()
-        year = self.CB_year.currentText()
-        month = self.CB_month.currentText()
-        day = self.CB_day.currentText()
+        year = int(self.CB_year.currentText())
+        month = int(self.CB_month.currentText())
+        day = int(self.CB_day.currentText())
+
+        # calculate age
+        today = date.today()
+
+        try:
+            DOB = date(year, month, day)
+            age = today.year - DOB.year
+
+            if (today.month, today.day) < (DOB.month, DOB.day):
+                age = age - 1
+
+            if DOB > today:
+                age = "Invalid DOB"
+
+        except ValueError:
+            age = "Invalid DOB"
 
         card = f"""
-Name:    {name}
-Address: {address}
-City:    {city}, {zip}
-Phone:   {phone}
-Email:   {email}
-DOB:     {month}/{day}/{year}
-"""
+        Name:    {name}
+        Address: {address}
+        City:    {city}, {zip}
+        Phone:   {phone}
+        Email:   {email}
+        Age:     {age}
+        """
         # print(card)
         self.viewer.setText(card)
