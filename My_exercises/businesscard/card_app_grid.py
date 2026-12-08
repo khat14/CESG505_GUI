@@ -1,5 +1,4 @@
-
-from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser
+from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox
 
 
 class CardApp(QFrame):
@@ -12,7 +11,7 @@ class CardApp(QFrame):
 
     def initUI(self):
 
-        self.resize(500, 200)
+        self.resize(500, 300)
         self.move(300, 200)
 
         self.setWindowTitle('Business Card App')
@@ -55,13 +54,50 @@ class CardApp(QFrame):
         self.LE_phone = QLineEdit()
         lyt.addWidget(self.LE_phone, 4, 1)
 
+        # .. sixth row
+        LB_email = QLabel("Email:")
+        lyt.addWidget(LB_email, 5, 0)
+
+        self.LE_email = QLineEdit()
+        lyt.addWidget(self.LE_email, 5, 1)
+
+        # .. seventh row
+        LB_year = QLabel("Birth Year:")
+        lyt.addWidget(LB_year, 6, 0)
+
+        self.CB_year = QComboBox()
+        lyt.addWidget(self.CB_year, 6, 1)
+
+        for year in range(1900, 2027):
+            self.CB_year.addItem(str(year))
+
+        # .. eighth row
+        LB_month = QLabel("Birth Month:")
+        lyt.addWidget(LB_month, 7, 0)
+
+        self.CB_month = QComboBox()
+        lyt.addWidget(self.CB_month, 7, 1)
+
+        for month in range(1, 13):
+            self.CB_month.addItem(str(month))
+
+        # .. ninth row
+        LB_day = QLabel("Birth Day:")
+        lyt.addWidget(LB_day, 8, 0)
+
+        self.CB_day = QComboBox()
+        lyt.addWidget(self.CB_day, 8, 1)
+
+        for day in range(1, 32):
+            self.CB_day.addItem(str(day))
+
         # add a viewer
         self.viewer = QTextBrowser()
-        lyt.addWidget(self.viewer, 0, 2, 6, 1)
+        lyt.addWidget(self.viewer, 0, 2, 10, 1)
 
         # print button
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 5, 0, 1, 2)
+        lyt.addWidget(PB_print, 9, 0, 1, 2)
 
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked)
@@ -69,6 +105,10 @@ class CardApp(QFrame):
         self.LE_city.textEdited.connect(self.on_print_clicked)
         self.LE_zip.textEdited.connect(self.on_print_clicked)
         self.LE_phone.editingFinished.connect(self.on_print_clicked)
+        self.LE_email.textEdited.connect(self.on_print_clicked)
+        self.CB_year.currentIndexChanged.connect(self.on_print_clicked)
+        self.CB_month.currentIndexChanged.connect(self.on_print_clicked)
+        self.CB_day.currentIndexChanged.connect(self.on_print_clicked)
 
     def set_defaults(self):
         pass
@@ -80,11 +120,18 @@ class CardApp(QFrame):
         city = self.LE_city.text()
         zip = self.LE_zip.text()
         phone = self.LE_phone.text()
+        email = self.LE_email.text()
+        year = self.CB_year.currentText()
+        month = self.CB_month.currentText()
+        day = self.CB_day.currentText()
+
         card = f"""
 Name:    {name}
 Address: {address}
 City:    {city}, {zip}
 Phone:   {phone}
+Email:   {email}
+DOB:     {month}/{day}/{year}
 """
         # print(card)
         self.viewer.setText(card)
